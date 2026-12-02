@@ -23,8 +23,12 @@ const supabase = createClient(supabaseUrl, supabaseSecretKey);
 app.use(express.json({ limit: '10mb' }));
 app.use(express.static(__dirname));
 
-// 기본 접속 시 admin.html 반환
+// 기본 접속(/) 및 /admin 접속 시 admin.html 반환
 app.get('/', (req, res) => {
+    res.sendFile(path.join(__dirname, 'admin.html'));
+});
+
+app.get('/admin', (req, res) => {
     res.sendFile(path.join(__dirname, 'admin.html'));
 });
 
